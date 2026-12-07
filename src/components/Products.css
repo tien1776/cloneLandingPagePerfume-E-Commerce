@@ -1,0 +1,134 @@
+.products {
+  padding-top: clamp(24px, 4vw, 56px);
+}
+
+.products__head {
+  margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+
+.products__head h2 {
+  margin: 14px 0 0;
+  font-size: clamp(34px, 3.9vw, 52px);
+}
+
+.products__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+.products__empty {
+  margin: 0;
+  padding: 40px 0;
+  font-size: 13px;
+  color: var(--ink-60);
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 309 / 383;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f1ece4;
+}
+
+.product__size {
+  margin: 18px 0 0;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-45);
+}
+
+.product h3 {
+  margin: 7px 0 5px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.product__notes {
+  margin: 0;
+  min-height: 3em;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-60);
+}
+
+.product__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.product__price {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.product__add {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  line-height: 1;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.product__add:hover,
+.product__add:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.products__foot {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(36px, 4vw, 56px);
+}
+
+.products__toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  margin: 0;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.products__toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 900px) {
+  .products__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+}
+
+@media (max-width: 460px) {
+  .products__grid {
+    grid-template-columns: 1fr;
+  }
+}
